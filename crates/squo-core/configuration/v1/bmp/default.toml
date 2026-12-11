@@ -1,0 +1,9 @@
+outputFormat = "bmp"
+
+[configuration]
+schemaVersion = 1
+engineId = "original-bmp"
+engineSchemaVersion = 1
+metadataPolicy = "preserveSupported"
+
+[configuration.options]

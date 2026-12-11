@@ -1,0 +1,9 @@
+outputFormat = "webp"
+
+[configuration]
+schemaVersion = 1
+engineId = "original-webp"
+engineSchemaVersion = 1
+metadataPolicy = "preserveSupported"
+
+[configuration.options]

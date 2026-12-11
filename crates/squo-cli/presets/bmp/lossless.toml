@@ -1,0 +1,8 @@
+# CLI recipe; core owns the shared schema and resolves omitted engine options.
+outputFormat = "bmp"
+
+[configuration]
+schemaVersion = 1
+engineId = "original-bmp"
+engineSchemaVersion = 1
+metadataPolicy = "preserveSupported"

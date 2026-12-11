@@ -1,0 +1,8 @@
+# CLI recipe; core owns the shared schema and resolves omitted engine options.
+outputFormat = "gif"
+
+[configuration]
+schemaVersion = 1
+engineId = "image-gif"
+engineSchemaVersion = 1
+metadataPolicy = "preserveSupported"

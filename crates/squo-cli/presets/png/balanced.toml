@@ -1,0 +1,12 @@
+# CLI recipe; core owns the shared schema and resolves omitted engine options.
+outputFormat = "png"
+
+[configuration]
+schemaVersion = 1
+engineId = "oxipng"
+engineSchemaVersion = 1
+metadataPolicy = "preserveSupported"
+
+[configuration.options]
+effort = 4
+interlace = false

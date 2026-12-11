@@ -1,0 +1,9 @@
+outputFormat = "gif"
+
+[configuration]
+schemaVersion = 1
+engineId = "original-gif"
+engineSchemaVersion = 1
+metadataPolicy = "preserveSupported"
+
+[configuration.options]

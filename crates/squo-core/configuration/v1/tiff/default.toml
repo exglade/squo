@@ -1,0 +1,9 @@
+outputFormat = "tiff"
+
+[configuration]
+schemaVersion = 1
+engineId = "original-tiff"
+engineSchemaVersion = 1
+metadataPolicy = "preserveSupported"
+
+[configuration.options]

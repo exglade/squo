@@ -1,0 +1,26 @@
+[package]
+name = "squo-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "squo"
+path = "src/main.rs"
+
+[dependencies]
+squo-core = { path = "../squo-core", version = "0.1.0" }
+squo-runtime = { path = "../squo-runtime", version = "0.1.0" }
+serde_json.workspace = true
+serde.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Console"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile.workspace = true
+image.workspace = true

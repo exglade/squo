@@ -1,0 +1,388 @@
+[
+  {
+    "name": "JSON mathematical integers",
+    "accepted": true,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "oxipng",
+        "engineSchemaVersion": 1,
+        "options": {
+          "effort": 3
+        }
+      }
+    }
+  },
+  {
+    "name": "fractional option rejected",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "options": {
+          "effort": 3.5
+        }
+      }
+    }
+  },
+  {
+    "name": "inherit PNG baseline",
+    "accepted": true,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1
+      }
+    }
+  },
+  {
+    "name": "empty option overrides inherit",
+    "accepted": true,
+    "request": {
+      "outputFormat": "png",
+      "configuration": {
+        "schemaVersion": 1,
+        "options": {}
+      }
+    }
+  },
+  {
+    "name": "zero and false are values",
+    "accepted": true,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "options": {
+          "effort": 0,
+          "interlace": false
+        }
+      }
+    }
+  },
+  {
+    "name": "maximum effort",
+    "accepted": true,
+    "request": {
+      "outputFormat": "png",
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "oxipng",
+        "engineSchemaVersion": 1,
+        "options": {
+          "effort": 6,
+          "interlace": true
+        }
+      }
+    }
+  },
+  {
+    "name": "alternate PNG engine",
+    "accepted": true,
+    "request": {
+      "outputFormat": "png",
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "image-png",
+        "engineSchemaVersion": 1
+      }
+    }
+  },
+  {
+    "name": "JPEG encoder minimum quality",
+    "accepted": true,
+    "request": {
+      "outputFormat": "jpeg",
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "image-jpeg",
+        "engineSchemaVersion": 1,
+        "options": {
+          "quality": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "JPEG encoder maximum quality",
+    "accepted": true,
+    "request": {
+      "outputFormat": "jpeg",
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "image-jpeg",
+        "engineSchemaVersion": 1,
+        "options": {
+          "quality": 100
+        }
+      }
+    }
+  },
+  {
+    "name": "WebP canonical names",
+    "accepted": true,
+    "request": {
+      "outputFormat": "webp",
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "image-webp",
+        "engineSchemaVersion": 1,
+        "metadataPolicy": "preserveSupported"
+      }
+    }
+  },
+  {
+    "name": "remove ancillary PNG",
+    "accepted": true,
+    "request": {
+      "outputFormat": "png",
+      "configuration": {
+        "schemaVersion": 1,
+        "metadataPolicy": "removeAncillary"
+      }
+    }
+  },
+  {
+    "name": "configuration required",
+    "accepted": false,
+    "request": {}
+  },
+  {
+    "name": "version required",
+    "accepted": false,
+    "request": {
+      "configuration": {}
+    }
+  },
+  {
+    "name": "unknown common version",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 2
+      }
+    }
+  },
+  {
+    "name": "unknown common field",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "preset": "balanced"
+      }
+    }
+  },
+  {
+    "name": "unknown request field",
+    "accepted": false,
+    "request": {
+      "preset": "balanced",
+      "configuration": {
+        "schemaVersion": 1
+      }
+    }
+  },
+  {
+    "name": "engine without version",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "oxipng"
+      }
+    }
+  },
+  {
+    "name": "version without engine",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "engineSchemaVersion": 1
+      }
+    }
+  },
+  {
+    "name": "unknown engine",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "unknown",
+        "engineSchemaVersion": 1
+      }
+    }
+  },
+  {
+    "name": "unknown engine version",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "oxipng",
+        "engineSchemaVersion": 2
+      }
+    }
+  },
+  {
+    "name": "unknown option",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "options": {
+          "unknown": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "wrong option type",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "options": {
+          "effort": true
+        }
+      }
+    }
+  },
+  {
+    "name": "effort below range",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "options": {
+          "effort": -1
+        }
+      }
+    }
+  },
+  {
+    "name": "effort above range",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "options": {
+          "effort": 7
+        }
+      }
+    }
+  },
+  {
+    "name": "unknown options on switched engine",
+    "accepted": false,
+    "request": {
+      "outputFormat": "png",
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "image-png",
+        "engineSchemaVersion": 1,
+        "options": {
+          "effort": 2
+        }
+      }
+    }
+  },
+  {
+    "name": "engine output mismatch",
+    "accepted": false,
+    "request": {
+      "outputFormat": "jpeg",
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": "oxipng",
+        "engineSchemaVersion": 1
+      }
+    }
+  },
+  {
+    "name": "identity metadata removal unsupported",
+    "accepted": false,
+    "request": {
+      "outputFormat": "jpeg",
+      "configuration": {
+        "schemaVersion": 1,
+        "metadataPolicy": "removeAncillary"
+      }
+    }
+  },
+  {
+    "name": "unknown metadata policy",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "metadataPolicy": "all"
+      }
+    }
+  },
+  {
+    "name": "legacy policy spelling rejected in new contract",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "metadataPolicy": "preserve"
+      }
+    }
+  },
+  {
+    "name": "null is not an option reset",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "options": {
+          "effort": null
+        }
+      }
+    }
+  },
+  {
+    "name": "empty list is not a valid integer",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "options": {
+          "effort": []
+        }
+      }
+    }
+  },
+  {
+    "name": "empty object is not a valid integer",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "options": {
+          "effort": {}
+        }
+      }
+    }
+  },
+  {
+    "name": "null engine is not omission",
+    "accepted": false,
+    "request": {
+      "configuration": {
+        "schemaVersion": 1,
+        "engineId": null
+      }
+    }
+  },
+  {
+    "name": "null target is not omission",
+    "accepted": false,
+    "request": {
+      "outputFormat": null,
+      "configuration": {
+        "schemaVersion": 1
+      }
+    }
+  }
+]

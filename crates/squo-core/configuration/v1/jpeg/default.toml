@@ -1,0 +1,9 @@
+outputFormat = "jpeg"
+
+[configuration]
+schemaVersion = 1
+engineId = "original-jpeg"
+engineSchemaVersion = 1
+metadataPolicy = "preserveSupported"
+
+[configuration.options]

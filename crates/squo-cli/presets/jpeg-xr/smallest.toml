@@ -1,0 +1,8 @@
+# CLI recipe; core owns the shared schema and resolves omitted engine options.
+outputFormat = "jpeg-xr"
+
+[configuration]
+schemaVersion = 1
+engineId = "original-jpeg-xr"
+engineSchemaVersion = 1
+metadataPolicy = "preserveSupported"

@@ -1,0 +1,37 @@
+[package]
+name = "squo-runtime"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+# Explicit in-process adapter for host unit tests only. Production uses workers.
+test-support = []
+
+[[bin]]
+name = "squo-worker"
+path = "src/bin/squo-worker.rs"
+
+[dependencies]
+serde.workspace = true
+sha2 = "0.10"
+thiserror.workspace = true
+tempfile.workspace = true
+serde_json.workspace = true
+squo-core = { path = "../squo-core", version = "0.1.0" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_JobObjects",
+  "Win32_System_Threading",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+image.workspace = true

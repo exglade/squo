@@ -1,0 +1,12 @@
+# Core baseline for common configuration v1. Changes require a new version.
+outputFormat = "png"
+
+[configuration]
+schemaVersion = 1
+engineId = "oxipng"
+engineSchemaVersion = 1
+metadataPolicy = "preserveSupported"
+
+[configuration.options]
+effort = 2
+interlace = false

@@ -1,0 +1,1114 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["oxipng"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported", "removeAncillary"]
+                },
+                "options": {
+                  "$ref": "#/definitions/oxipng-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["png"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["image-png"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported", "removeAncillary"]
+                },
+                "options": {
+                  "$ref": "#/definitions/image-png-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["png"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["image-jpeg"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported", "removeAncillary"]
+                },
+                "options": {
+                  "$ref": "#/definitions/image-jpeg-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["jpeg"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["image-webp"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported", "removeAncillary"]
+                },
+                "options": {
+                  "$ref": "#/definitions/image-webp-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["webp"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["image-gif"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported", "removeAncillary"]
+                },
+                "options": {
+                  "$ref": "#/definitions/image-gif-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["gif"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["image-bmp"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported", "removeAncillary"]
+                },
+                "options": {
+                  "$ref": "#/definitions/image-bmp-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["bmp"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["original-jpeg"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-jpeg-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["jpeg"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["original-webp"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-webp-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["webp"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["original-gif"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-gif-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["gif"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["original-bmp"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-bmp-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["bmp"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["original-tiff"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-tiff-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["tiff"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "properties": {
+                "engineId": {
+                  "enum": ["original-jpeg-xr"]
+                },
+                "engineSchemaVersion": {
+                  "enum": [1]
+                },
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-jpeg-xr-v1-options"
+                }
+              },
+              "required": ["engineId", "engineSchemaVersion"]
+            },
+            "outputFormat": {
+              "enum": ["jpeg-xr"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "configuration": {
+              "allOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["engineId"]
+                      },
+                      {
+                        "required": ["engineSchemaVersion"]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "properties": {
+                "metadataPolicy": {
+                  "enum": ["preserveSupported", "removeAncillary"]
+                },
+                "options": {
+                  "$ref": "#/definitions/oxipng-v1-options"
+                }
+              }
+            },
+            "outputFormat": {
+              "enum": ["png"]
+            }
+          },
+          "required": ["outputFormat"]
+        },
+        {
+          "properties": {
+            "configuration": {
+              "allOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["engineId"]
+                      },
+                      {
+                        "required": ["engineSchemaVersion"]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "properties": {
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-jpeg-v1-options"
+                }
+              }
+            },
+            "outputFormat": {
+              "enum": ["jpeg"]
+            }
+          },
+          "required": ["outputFormat"]
+        },
+        {
+          "properties": {
+            "configuration": {
+              "allOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["engineId"]
+                      },
+                      {
+                        "required": ["engineSchemaVersion"]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "properties": {
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-webp-v1-options"
+                }
+              }
+            },
+            "outputFormat": {
+              "enum": ["webp"]
+            }
+          },
+          "required": ["outputFormat"]
+        },
+        {
+          "properties": {
+            "configuration": {
+              "allOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["engineId"]
+                      },
+                      {
+                        "required": ["engineSchemaVersion"]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "properties": {
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-gif-v1-options"
+                }
+              }
+            },
+            "outputFormat": {
+              "enum": ["gif"]
+            }
+          },
+          "required": ["outputFormat"]
+        },
+        {
+          "properties": {
+            "configuration": {
+              "allOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["engineId"]
+                      },
+                      {
+                        "required": ["engineSchemaVersion"]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "properties": {
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-bmp-v1-options"
+                }
+              }
+            },
+            "outputFormat": {
+              "enum": ["bmp"]
+            }
+          },
+          "required": ["outputFormat"]
+        },
+        {
+          "properties": {
+            "configuration": {
+              "allOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["engineId"]
+                      },
+                      {
+                        "required": ["engineSchemaVersion"]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "properties": {
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-tiff-v1-options"
+                }
+              }
+            },
+            "outputFormat": {
+              "enum": ["tiff"]
+            }
+          },
+          "required": ["outputFormat"]
+        },
+        {
+          "properties": {
+            "configuration": {
+              "allOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["engineId"]
+                      },
+                      {
+                        "required": ["engineSchemaVersion"]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "properties": {
+                "metadataPolicy": {
+                  "enum": ["preserveSupported"]
+                },
+                "options": {
+                  "$ref": "#/definitions/original-jpeg-xr-v1-options"
+                }
+              }
+            },
+            "outputFormat": {
+              "enum": ["jpeg-xr"]
+            }
+          },
+          "required": ["outputFormat"]
+        },
+        {
+          "not": {
+            "required": ["outputFormat"]
+          },
+          "properties": {
+            "configuration": {
+              "allOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["engineId"]
+                      },
+                      {
+                        "required": ["engineSchemaVersion"]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "properties": {
+                "options": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/oxipng-v1-options"
+                    },
+                    {
+                      "$ref": "#/definitions/original-jpeg-v1-options"
+                    },
+                    {
+                      "$ref": "#/definitions/original-webp-v1-options"
+                    },
+                    {
+                      "$ref": "#/definitions/original-gif-v1-options"
+                    },
+                    {
+                      "$ref": "#/definitions/original-bmp-v1-options"
+                    },
+                    {
+                      "$ref": "#/definitions/original-tiff-v1-options"
+                    },
+                    {
+                      "$ref": "#/definitions/original-jpeg-xr-v1-options"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "configuration": {
+      "additionalProperties": false,
+      "dependencies": {
+        "engineId": ["engineSchemaVersion"],
+        "engineSchemaVersion": ["engineId"]
+      },
+      "properties": {
+        "engineId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "engineSchemaVersion": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "metadataPolicy": {
+          "enum": ["preserveSupported", "removeAncillary"],
+          "type": "string"
+        },
+        "options": {
+          "type": "object"
+        },
+        "schemaVersion": {
+          "enum": [1],
+          "type": "integer"
+        }
+      },
+      "required": ["schemaVersion"],
+      "type": "object"
+    },
+    "image-bmp-v1-options": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "image-bmp-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "image-gif-v1-options": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "image-gif-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "image-jpeg-v1-options": {
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "default": 84,
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "image-jpeg-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "default": 84,
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": ["quality"],
+      "type": "object"
+    },
+    "image-png-v1-options": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "image-png-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "image-webp-v1-options": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "image-webp-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-bmp-v1-options": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-bmp-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-gif-v1-options": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-gif-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-jpeg-v1-options": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-jpeg-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-jpeg-xr-v1-options": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-jpeg-xr-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-tiff-v1-options": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-tiff-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-webp-v1-options": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "original-webp-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "oxipng-v1-options": {
+      "additionalProperties": false,
+      "properties": {
+        "effort": {
+          "default": 3,
+          "maximum": 6,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "interlace": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "oxipng-v1-resolved": {
+      "additionalProperties": false,
+      "properties": {
+        "effort": {
+          "default": 3,
+          "maximum": 6,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "interlace": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": ["effort", "interlace"],
+      "type": "object"
+    },
+    "resolvedConfiguration": {
+      "additionalProperties": false,
+      "dependencies": {
+        "engineId": ["engineSchemaVersion"],
+        "engineSchemaVersion": ["engineId"]
+      },
+      "properties": {
+        "engineId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "engineSchemaVersion": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "metadataPolicy": {
+          "enum": ["preserveSupported", "removeAncillary"],
+          "type": "string"
+        },
+        "options": {
+          "type": "object"
+        },
+        "schemaVersion": {
+          "enum": [1],
+          "type": "integer"
+        }
+      },
+      "required": ["schemaVersion", "engineId", "engineSchemaVersion", "metadataPolicy", "options"],
+      "type": "object"
+    },
+    "resolvedProcessing": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["oxipng"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported", "removeAncillary"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/oxipng-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["png"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["image-png"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported", "removeAncillary"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/image-png-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["png"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["image-jpeg"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported", "removeAncillary"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/image-jpeg-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["jpeg"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["image-webp"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported", "removeAncillary"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/image-webp-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["webp"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["image-gif"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported", "removeAncillary"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/image-gif-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["gif"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["image-bmp"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported", "removeAncillary"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/image-bmp-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["bmp"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["original-jpeg"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/original-jpeg-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["jpeg"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["original-webp"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/original-webp-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["webp"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["original-gif"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/original-gif-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["gif"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["original-bmp"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/original-bmp-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["bmp"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["original-tiff"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/original-tiff-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["tiff"]
+                }
+              }
+            },
+            {
+              "properties": {
+                "configuration": {
+                  "properties": {
+                    "engineId": {
+                      "enum": ["original-jpeg-xr"]
+                    },
+                    "engineSchemaVersion": {
+                      "enum": [1]
+                    },
+                    "metadataPolicy": {
+                      "enum": ["preserveSupported"]
+                    },
+                    "options": {
+                      "$ref": "#/definitions/original-jpeg-xr-v1-resolved"
+                    }
+                  },
+                  "required": ["engineId", "engineSchemaVersion"]
+                },
+                "outputFormat": {
+                  "enum": ["jpeg-xr"]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "configuration": {
+          "$ref": "#/definitions/resolvedConfiguration"
+        },
+        "outputFormat": {
+          "enum": ["png", "jpeg", "webp", "gif", "bmp", "tiff", "jpeg-xr"],
+          "type": "string"
+        }
+      },
+      "required": ["configuration"],
+      "type": "object"
+    }
+  },
+  "description": "Caller values override versioned core defaults and then engine defaults. Input bytes are supplied separately. Runtime preparation also checks actual format and engine availability.",
+  "id": "urn:squo:processing-request:1",
+  "properties": {
+    "configuration": {
+      "$ref": "#/definitions/configuration"
+    },
+    "outputFormat": {
+      "enum": ["png", "jpeg", "webp", "gif", "bmp", "tiff", "jpeg-xr"],
+      "type": "string"
+    }
+  },
+  "required": ["configuration"],
+  "title": "Squo processing request",
+  "type": "object"
+}

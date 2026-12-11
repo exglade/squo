@@ -1,0 +1,101 @@
+name: CLI checks and release
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan Git history with Gitleaks
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --fail --silent --show-error --location --retry 2 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            --output "$archive"
+          printf '%s  %s\n' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact=100 --no-banner --log-opts=--all
+
+  rust:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: rustup show active-toolchain
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --locked
+      - run: cargo test --workspace --locked
+      - name: Build release binaries
+        if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/v')
+        run: cargo build --release --locked -p squo-cli -p squo-runtime
+      - name: Package Windows CLI
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $metadata = cargo metadata --format-version 1 --no-deps --locked | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $cli = $metadata.packages | Where-Object name -eq 'squo-cli'
+          if ($env:GITHUB_REF_NAME -cne "v$($cli.version)") {
+              throw "The release tag must match the CLI version v$($cli.version)."
+          }
+
+          ./scripts/package-windows.ps1
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: windows-cli
+          path: dist/squo-cli-${{ github.ref_name }}-windows-x64.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [rust, secret-scan]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: cli-release-${{ github.ref }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows-cli
+          path: dist
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $repo = $env:GITHUB_REPOSITORY
+          $assetName = "squo-cli-$tag-windows-x64.zip"
+          $archive = "dist/$assetName"
+          $existing = gh release view $tag --repo $repo --json isDraft,assets 2>$null
+          if ($LASTEXITCODE -ne 0) {
+              gh release create $tag $archive --repo $repo --verify-tag --title "Squo CLI $tag" --notes 'Windows x64 CLI. Extract the ZIP and keep squo.exe beside squo-worker.exe.'
+              exit $LASTEXITCODE
+          }
+
+          $release = $existing | ConvertFrom-Json
+          if (-not $release.isDraft) {
+              if ($assetName -cnotin $release.assets.name) {
+                  throw "The published release is missing $assetName."
+              }
+              return
+          }
+
+          gh release upload $tag $archive --repo $repo --clobber
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release edit $tag --repo $repo --verify-tag --draft=false
+          exit $LASTEXITCODE
