@@ -31,6 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           persist-credentials: false
       - run: rustup show active-toolchain
       - run: cargo fmt --all -- --check
@@ -51,11 +52,27 @@ jobs:
           }
 
           ./scripts/package-windows.ps1
+      - uses: actions/setup-node@v6
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Generate release notes with Google Release Please
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $tools = Join-Path $env:RUNNER_TEMP 'release-notes'
+          npm install --prefix $tools --ignore-scripts --no-save --no-audit --no-fund release-please@17.13.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:NODE_PATH = Join-Path $tools 'node_modules'
+          node scripts/release-notes.cjs $env:GITHUB_REF_NAME dist/release-notes.md
       - uses: actions/upload-artifact@v7
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         with:
           name: windows-cli
-          path: dist/squo-cli-${{ github.ref_name }}-windows-x64.zip
+          path: |
+            dist/squo-cli-${{ github.ref_name }}-windows-x64.zip
+            dist/release-notes.md
           if-no-files-found: error
           compression-level: 0
 
@@ -83,7 +100,7 @@ jobs:
           $archive = "dist/$assetName"
           $existing = gh release view $tag --repo $repo --json isDraft,assets 2>$null
           if ($LASTEXITCODE -ne 0) {
-              gh release create $tag $archive --repo $repo --verify-tag --title "Squo CLI $tag" --notes 'Windows x64 CLI. Extract the ZIP and keep squo.exe beside squo-worker.exe.'
+              gh release create $tag $archive --repo $repo --verify-tag --title "Squo CLI $tag" --notes-file dist/release-notes.md
               exit $LASTEXITCODE
           }
 
@@ -97,5 +114,5 @@ jobs:
 
           gh release upload $tag $archive --repo $repo --clobber
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          gh release edit $tag --repo $repo --verify-tag --draft=false
+          gh release edit $tag --repo $repo --verify-tag --notes-file dist/release-notes.md --draft=false
           exit $LASTEXITCODE

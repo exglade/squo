@@ -22,6 +22,8 @@
 
 ## Publishing
 
+- Use [Conventional Commits](README.md#release-notes). Describe the user-visible
+  change in the subject because Release Please uses it in the release notes.
 - Keep personal identifiers in local Git configuration. Follow the
   [secret checks](README.md#secret-checks) when setting up a new clone.
 - Get explicit approval before pushing, publishing, or changing remote

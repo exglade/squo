@@ -46,16 +46,26 @@ cargo test --locked -p squo-cli --test cli help_and_version_are_terminal_only_co
 The release build writes both executables to `target/release/`.
 Keep `squo.exe` and `squo-worker.exe` from the same revision together. `--worker PATH` overrides sibling discovery; debug builds can also find the workspace's debug worker.
 
-When a version tag such as `v0.1.0` is pushed to this repository, GitHub Actions
-runs the checks, builds the Windows CLI ZIP, and publishes it to Releases. The
-tag must match the CLI version in [Cargo.toml](Cargo.toml).
-
 For source installation, install both packages:
 
 ```powershell
 cargo install --path crates/squo-runtime --bin squo-worker --locked
 cargo install --path crates/squo-cli --locked
 ```
+
+## Release notes
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) for commit
+messages. Write a short user-facing subject for `feat:`, `fix:`, and `perf:`
+changes. Mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
+Use `chore:` for routine maintenance.
+
+Pushing a version tag such as `v0.1.0` triggers the Windows CLI release.
+The tag must match the CLI version in [Cargo.toml](Cargo.toml). GitHub
+Actions runs the checks, packages the ZIP, and uses Google's
+[Release Please](https://github.com/googleapis/release-please) to generate
+notes from commits since the previous version tag. The workflow publishes
+the ZIP and notes together. Version bumps and tags remain manual.
 
 ## Secret checks
 
