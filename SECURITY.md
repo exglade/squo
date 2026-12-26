@@ -1,28 +1,24 @@
 # Security policy
 
-## Versions
-
-Please include the affected Squo version and platform in a private report.
-If it is safe to check, tell us whether the latest Windows x64 release is
-affected. There is no published backport schedule for older versions.
-
 ## Reporting a vulnerability
 
-**Keep vulnerability details out of public issues and pull requests.**
-This includes crafted images, crash dumps, logs and reproduction steps.
+[Report a vulnerability privately on GitHub](https://github.com/exglade/squo/security/advisories/new).
 
-1. Open the repository's **Security** tab on GitHub. If **Report a
-   vulnerability** is available, use it to send a private report.
-2. If that option is unavailable, open a public issue titled
-   **Request for a private security contact**. Ask only how to reach the
-   maintainer privately. Wait for a private channel before sharing details.
+Keep crafted images, crash dumps, logs and reproduction steps out of public
+issues and pull requests. If you're unsure whether a bug has security
+implications, start with a private report.
 
-## What to include privately
+## What to include
 
 - The output of `squo --version`, or the affected crate and revision.
 - Your operating system, the affected command or API, and the impact.
-- The smallest reproduction you can share safely. Remove personal paths,
-  credentials and identifying image metadata unless essential to the report.
+- The smallest example that reproduces the problem. Use synthetic data where
+  possible and remove credentials, personal paths and identifying metadata.
+
+## Affected versions and disclosure
+
+If it is safe to check, tell us whether the [latest Windows x64 release](https://github.com/exglade/squo/releases/latest)
+is affected. There is no published backport schedule for older versions.
 
 Please coordinate disclosure with the maintainer so a fix or workaround can
 be shared with affected users.

@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an improvement to the CLI or Rust libraries.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe your workflow and where you get stuck.
+      placeholder: I want to convert a folder of images and put all the results in a separate directory.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would you like Squo to work?
+      description: A sample command, API call or example output can help illustrate the idea.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What alternatives have you considered?
+      description: Share any workarounds you use today and what makes them difficult.

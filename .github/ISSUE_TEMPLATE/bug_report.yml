@@ -1,0 +1,50 @@
+name: Bug report
+description: Report unexpected behavior in the Squo CLI or Rust libraries.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. If you suspect a security vulnerability,
+        [report it privately](https://github.com/exglade/squo/security/advisories/new).
+
+  - type: input
+    id: version
+    attributes:
+      label: Squo version
+      description: Run `squo --version` or provide the crate version or commit you built.
+      placeholder: squo 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system
+      placeholder: Windows 11 x64
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce the problem?
+      description: Include the command or Rust example, input format and any custom settings. Replace personal paths with sample names.
+      placeholder: |
+        1. Start with an animated GIF.
+        2. Run `squo --preset balanced sample.gif`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened instead?
+      description: Include any error message or unexpected change in the output image.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or sample images
+      description: Remove credentials, personal paths and identifying metadata. A synthetic image that reproduces the problem is ideal.
