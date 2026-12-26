@@ -9,17 +9,8 @@ while read -r local_ref local_oid remote_ref remote_oid; do
         *) continue ;;
     esac
 
-    if [ "$check_format" = false ]; then
-        load_secret_checks
-        check_format=true
-    fi
-    "$scanner" git --redact=100 --no-banner --log-opts="$local_oid" </dev/null
-    if [ -n "$private_markers" ]; then
-        revisions=$(git rev-list "$local_oid")
-        for revision in $revisions; do
-            check_private_markers "$revision"
-        done
-    fi
+    scan_secrets --log-opts="$local_oid" </dev/null
+    check_format=true
 done
 
 if [ "$check_format" = true ]; then

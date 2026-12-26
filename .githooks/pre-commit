@@ -2,6 +2,4 @@
 set -eu
 . "$(dirname "$0")/secret-checks.sh"
 
-load_secret_checks
-"$scanner" git --staged --redact=100 --no-banner
-check_private_markers --cached
+scan_secrets --staged
