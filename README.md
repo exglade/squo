@@ -22,14 +22,28 @@ Squo saves smaller copies beside the input files with a `.squo` suffix.
 
 ## Build
 
-Run from this directory:
+### Development checks
+
+Run these commands from the workspace root. Rustup uses the toolchain and
+components pinned in [rust-toolchain.toml](rust-toolchain.toml).
 
 ```powershell
-cargo test --workspace --locked
+cargo fmt --all -- --check
+cargo check --workspace --all-targets --locked
 cargo clippy --workspace --all-targets --locked
+cargo test --workspace --locked
 cargo build --release --locked -p squo-cli -p squo-runtime
 ```
 
+To run just the CLI help and version test during development, use
+
+```powershell
+cargo test --locked -p squo-cli --test cli help_and_version_are_terminal_only_commands -- --exact
+```
+
+### Release binaries
+
+The release build writes both executables to `target/release/`.
 Keep `squo.exe` and `squo-worker.exe` from the same revision together. `--worker PATH` overrides sibling discovery; debug builds can also find the workspace's debug worker.
 
 When a version tag such as `v0.1.0` is pushed to this repository, GitHub Actions
