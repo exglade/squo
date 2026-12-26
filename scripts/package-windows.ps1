@@ -114,7 +114,7 @@ try {
         $files = @(
             (Join-Path $releaseDirectory 'squo.exe')
             (Join-Path $releaseDirectory 'squo-worker.exe')
-            (Join-Path $workspaceRoot 'README.md')
+            (Join-Path $workspaceRoot 'crates/squo-cli/README.md')
             (Join-Path $workspaceRoot 'LICENSE')
             (Join-Path $workspaceRoot 'THIRD_PARTY_NOTICES.md')
             $noticePath
