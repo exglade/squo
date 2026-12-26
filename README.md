@@ -59,11 +59,24 @@ cargo install --path crates/squo-cli --locked
 
 ## Secret checks
 
-Install [Gitleaks](https://github.com/gitleaks/gitleaks) and run
-`git config --local core.hooksPath .githooks` to scan commits before pushing.
-To check for personal identifiers in tracked files, add each identifier as a
-`squo.privateMarker` value in your local Git config. GitHub Actions also scans
-the repository before publishing a release.
+Install [Gitleaks](https://github.com/gitleaks/gitleaks) (CI uses 8.30.1).
+From the workspace root, enable the native Git hooks once per clone.
+
+```powershell
+git config --local core.hooksPath .githooks
+```
+
+If Gitleaks is outside your `PATH`, set `squo.gitleaksPath` in local Git
+config to the executable's absolute path. To block personal identifiers,
+use `git config --local --add squo.privateMarker "your-identifier"` for each
+identifier. Keep these values local.
+
+- Before commit, Gitleaks scans the staged diff. Optional identifiers are
+  checked against all staged filenames and tracked text in the index.
+- Before push, the hooks scan the history reachable from each pushed tip
+  and run `cargo fmt --all -- --check` once on the current working tree.
+  Formatting checks leave files unchanged.
+- GitHub Actions scans Git history independently with Gitleaks.
 
 ## Usage
 

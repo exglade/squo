@@ -24,5 +24,6 @@
 
 - Keep personal identifiers in local Git configuration. Follow the
   [secret checks](README.md#secret-checks) when setting up a new clone.
-- Get explicit approval before pushing, tagging, publishing, or rewriting
-  history. Pushing a matching version tag publishes a release automatically.
+- Get explicit approval before pushing, publishing, or changing remote
+  repository settings. Pushing a matching version tag publishes a release
+  automatically. Local tags, resets and rebases need no extra project approval.
