@@ -1,0 +1,31 @@
+version: 2
+updates:
+  # The CLI, runtime and core share one workspace lockfile. Keep security
+  # fixes separate from weekly maintenance and review major upgrades alone.
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      rust-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      rust-maintenance:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      actions-maintenance:
+        patterns: ["*"]
+        update-types: [minor, patch]
