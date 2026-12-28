@@ -26,6 +26,4 @@
   change in the subject because Release Please uses it in the release notes.
 - Preserve the configured Git author and committer identity unless asked to change it.
 - Enable the [secret checks](CONTRIBUTING.md#secret-checks) when setting up a new clone.
-- Get explicit approval before pushing, publishing, or changing remote
-  repository settings. Pushing a matching version tag publishes a release
-  automatically. Local tags, resets and rebases need no extra project approval.
+- Pushing a matching version tag publishes a release automatically.
